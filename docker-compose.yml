@@ -31,6 +31,13 @@ services:
       - POSTGRES_DB=fte_db
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
+      - EMAIL_ENABLED=true
+      - SMTP_HOST=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SMTP_FROM_NAME=TechCorp Support
+      - SMTP_FROM_EMAIL=${SMTP_USER}
     depends_on:
       - redis
       - kafka
