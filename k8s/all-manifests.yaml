@@ -36,7 +36,8 @@ spec:
     spec:
       containers:
         - name: fte-api
-          image: your-registry/customer-success-fte:latest
+          image: hackathon-5-backend:latest
+          imagePullPolicy: Never
           command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
           ports:
             - containerPort: 8000
@@ -84,7 +85,8 @@ spec:
     spec:
       containers:
         - name: message-processor
-          image: your-registry/customer-success-fte:latest
+          image: hackathon-5-backend:latest
+          imagePullPolicy: Never
           command: ["python", "workers/message_processor.py"]
           envFrom:
             - configMapRef:
