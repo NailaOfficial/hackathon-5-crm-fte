@@ -115,7 +115,7 @@ async def process_ticket_background(ticket_id: str, message_data: dict):
 
 @router.post("/submit", response_model=SupportFormResponse, status_code=201)
 async def submit_support_form(submission: SupportFormSubmission, background_tasks: BackgroundTasks):
-    ticket_id = str(uuid.uuid4())
+    ticket_id = f"TC-{str(uuid.uuid4()).replace('-','')[:6].upper()}"
     message_data = {
         "channel": "web_form",
         "channel_message_id": ticket_id,

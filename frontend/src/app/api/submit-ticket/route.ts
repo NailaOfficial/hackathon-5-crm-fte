@@ -4,7 +4,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const backendUrl = process.env.BACKEND_URL || 'http://localhost:8000';
-    const res = await fetch(`${backendUrl}/api/submit-ticket`, {
+    const res = await fetch(`${backendUrl}/support/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -13,7 +13,6 @@ export async function POST(req: NextRequest) {
     const data = await res.json();
     return NextResponse.json(data);
   } catch (err) {
-    // Generate a local ticket ID if backend is not available
     const ticketId = `TC-${Date.now().toString().slice(-6)}`;
     return NextResponse.json({ ticket_id: ticketId, status: 'queued', message: 'Ticket queued for processing' });
   }

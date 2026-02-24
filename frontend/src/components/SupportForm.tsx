@@ -110,7 +110,7 @@ export default function SupportForm() {
 
     setStatus('submitting');
     try {
-      const res = await fetch('http://localhost:8000/api/submit-ticket', {
+      const res = await fetch('/api/submit-ticket', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, language: langCode, channel: 'web' }),

@@ -39,6 +39,7 @@ services:
       - techcorp-net
     volumes:
       - ./context:/app/context:ro
+      - ./kafka_client.py:/app/kafka_client.py:ro
 
   # --- REDIS ---
   redis:
