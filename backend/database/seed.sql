@@ -1,0 +1,45 @@
+-- Seed test customers
+INSERT INTO customers (id, email, phone, name) VALUES
+    ('11111111-1111-1111-1111-111111111111', 'test.email@example.com', NULL, 'Email Test User'),
+    ('22222222-2222-2222-2222-222222222222', NULL, '+12025551234', 'WhatsApp Test User'),
+    ('33333333-3333-3333-3333-333333333333', 'web.user@example.com', NULL, 'Web Form Test User')
+ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO knowledge_base (title, content, category) VALUES
+    ('How to Reset Your Password',
+     'To reset your password: 1. Go to https://app.techcorp.io/login 2. Click Forgot Password 3. Enter your email 4. Check inbox for reset link (check spam) 5. Click link within 24 hours 6. Create new password.',
+     'account_management'),
+    ('API Authentication and API Keys',
+     'To get your API key: 1. Go to Settings > Developer > API Keys 2. Click Generate New API Key 3. Name your key 4. Set permissions 5. Copy and save securely. For 401 errors: verify your API key is correct.',
+     'api'),
+    ('API Rate Limits',
+     'Rate limits: Starter 100 req/min, Professional 1000 req/min, Enterprise 10000 req/min. HTTP 429 means rate limited. Solution: add delays, implement backoff, or upgrade plan.',
+     'api'),
+    ('Getting Started with TechCorp',
+     'Welcome! Getting started: 1. Complete profile in Settings 2. Create first project with + button 3. Add team members 4. Create tasks 5. Explore Kanban board. 14-day free trial available.',
+     'onboarding'),
+    ('Two-Factor Authentication Setup',
+     'Enable 2FA: Settings > Security > Two-Factor Authentication. Choose Authenticator App or SMS. Scan QR code with Google Authenticator. Enter 6-digit code. Save backup codes securely.',
+     'security'),
+    ('Gantt Charts',
+     'Gantt charts available on Professional and Enterprise plans. Access: open project > switch to Gantt view. Add dependencies by dragging task endpoints. Export as PDF or PNG.',
+     'project_management'),
+    ('Time Tracking',
+     'Manual: Open task > clock icon > enter HH:MM > save. Automatic: Open task > Start Timer > Stop Timer > save. View timesheets: Reports > Timesheets. Export to CSV or Excel.',
+     'time_tracking'),
+    ('Slack Integration',
+     'Setup: Settings > Integrations > Slack > Connect > Authorize > choose channels. If stopped: reconnect in Settings > Integrations. Check Slack bot is still in workspace.',
+     'integrations'),
+    ('Webhook Setup',
+     'Setup: Settings > Developer > Webhooks > enter endpoint URL > select events > save. Verify using signature secret. Check webhook logs in developer settings for debugging.',
+     'api'),
+    ('Account Locked',
+     'After 5 failed login attempts, account locks for 30 minutes. Wait 30 min or use Forgot Password link to reset and unlock immediately.',
+     'account_management'),
+    ('Data Export',
+     'Export: Settings > Data Management > Export > choose scope > select format (JSON/CSV/Excel) > Request Export. Download link sent to email within 1 hour.',
+     'data_management'),
+    ('Mobile App Troubleshooting',
+     'Notifications not working: iOS Settings > TechCorp > Notifications > Allow ON. Android: Settings > Apps > TechCorp > Notifications > enable. Pull down in app to refresh.',
+     'mobile')
+ON CONFLICT DO NOTHING;

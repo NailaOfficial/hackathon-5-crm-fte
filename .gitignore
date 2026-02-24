@@ -1,0 +1,57 @@
+# Environment files
+.env
+.env.local
+.env.production
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Credentials (IMPORTANT - never push these!)
+credentials/
+credentials/*.json
+
+# Node
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# Package files (keep these!)
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# Docker
+.docker/
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kubernetes secrets only
+k8s/secrets.yaml
+
+# Temp files
+project_structure.txt
+*.backup
