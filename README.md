@@ -226,6 +226,11 @@ docker-compose up --build
 ```bash
 kubectl apply -f k8s/all-manifests.yaml
 kubectl get pods -n customer-success-fte
+# ✅ LIVE - Deployed on Minikube
+# Namespace: customer-success-fte
+# Pods: fte-api (3 replicas) + fte-message-processor (3 replicas)
+# Auto-scaling: HPA configured (max 20 API pods, max 30 workers)
+# Health Check: /health endpoint — 200 OK ✅
 ```
 
 ---
